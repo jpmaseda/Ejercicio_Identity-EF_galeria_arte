@@ -1,0 +1,40 @@
+﻿@model Exposicion
+
+<p class="h3 p-2" style="width: 250px;">Sección Admin</p>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a> |
+    <a asp-action="SeleccionObras" asp-route-id="@Model.Id">Agregar Obras</a>
+</div>
+
+
+@if (Model.ObrasExpuestas == null || !Model.ObrasExpuestas.Any())
+{
+    <p class="h4 mx-auto p-2" style="width: 300px;">No hay obras expuestas.</p>
+}
+else
+{
+    <p class="h3 mx-auto p-2" style="width: 250px;">Obras Expuestas</p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Imagen</th>
+                <th>Eliminar de la expo</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var obra in Model.ObrasExpuestas)
+            {
+                <tr>
+                    <td>@obra.Titulo</td>
+                    <td><img src="@obra.UrlImagen" height="50" /></td>
+                    <td><a class="btn btn-outline-warning" asp-action="DeleteObraExpo" asp-route-idObra="@obra.Id" asp-route-idExpo="@Model.Id">Quitar</a></td>
+                </tr>
+
+            }
+        </tbody>
+    </table>
+}

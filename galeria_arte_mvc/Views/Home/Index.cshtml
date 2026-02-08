@@ -1,0 +1,13 @@
+﻿@model HomeViewModel
+@{
+    ViewData["Title"] = "Galeria ARTE";
+}
+
+<h1 class="p-2">Galería de arte virtual</h1>
+
+@await Html.PartialAsync("_CarouselHome", Model.Obras)
+
+<h3 class="p-2">Exposiciones</h3>
+
+@await Html.PartialAsync("_TarjetasHome", Model.Exposiciones)
+

@@ -1,0 +1,20 @@
+﻿@model Obra
+@{
+}
+<div class="row row-cols-1 row-cols-md-2">
+    <div class="col">
+        <img src="@Model.UrlImagen" height="400" class="img-fluid"/>
+    </div>
+    <div class="col">
+        <h3>@Model.Titulo</h3>
+        <p>
+            Artista: @Model.Artista.Nombre
+        </p>
+            País: @Model.Artista.Pais
+        </p>
+        <p>
+            Estilo: @Model.Estilo
+        </p>
+        <a asp-controller="Exposicion" asp-action="Details" asp-route-id="@ViewBag.idExpo">Volver a la exposición</a>
+    </div>
+</div>

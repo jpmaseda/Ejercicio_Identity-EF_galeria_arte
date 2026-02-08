@@ -1,0 +1,25 @@
+﻿@model Exposicion
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+
+    @foreach (var item in Model.ObrasExpuestas)
+    {
+        if (item == null) { continue; }
+        else
+        {
+
+            <div class="col">
+                <div class="card" style="height: 400px">
+                    <img src="@item.UrlImagen" class="card-img-top img-fluid object-fit-cover h-50" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Titulo</h5>
+                        @*<p>Autor: @item.Artista.Nombre</p>
+                    <p class="card-text">Estilo: @item.Estilo</p> *@
+                        <a asp-controller="Obra" asp-action="DetalleObra" asp-route-id="@item.Id" asp-route-idExpo="@Model.Id" class="btn btn-primary">Ver Detalle</a>
+                    </div>
+                </div>
+            </div>
+        }
+
+    }
+</div>

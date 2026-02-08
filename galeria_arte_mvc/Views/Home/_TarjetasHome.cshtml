@@ -1,0 +1,24 @@
+﻿@model List<Exposicion>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+
+    @foreach (var item in Model)
+    {
+        if (item.ObrasExpuestas == null || !item.ObrasExpuestas.Any()) { continue; }
+        else
+        {
+
+            <div class="col">
+                <div class="card" style="height: 400px">
+                    <img src="@item.ObrasExpuestas[0].UrlImagen" class="card-img-top img-fluid object-fit-cover h-50" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Nombre</h5>
+                        <p>Fecha inicio: @item.FechaInicio.ToShortDateString()</p>
+                        <p class="card-text">Fecha fin: @item.FechaFin.ToShortDateString()</p>
+                        <a asp-controller="Exposicion" asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary">Ver Detalle</a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>
