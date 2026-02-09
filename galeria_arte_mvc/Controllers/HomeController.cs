@@ -1,8 +1,9 @@
-using System.Diagnostics;
 using galeria_arte_mvc.Data;
 using galeria_arte_mvc.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
 
 namespace galeria_arte_mvc.Controllers
 {
@@ -16,7 +17,7 @@ namespace galeria_arte_mvc.Controllers
             _logger = logger;
             _context = context;
         }
-
+        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
             var total = await _context.Obras.CountAsync();

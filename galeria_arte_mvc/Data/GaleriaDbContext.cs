@@ -1,10 +1,11 @@
 ﻿using galeria_arte_mvc.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using System.Data.Common;
 
 namespace galeria_arte_mvc.Data
 {
-    public class GaleriaDbContext : DbContext
+    public class GaleriaDbContext : IdentityDbContext
     {
         public GaleriaDbContext(DbContextOptions<GaleriaDbContext> options) : base(options) { }
         public DbSet<Artista> Artistas { get; set; }
@@ -13,6 +14,9 @@ namespace galeria_arte_mvc.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            //Para llamar al OnModelCreating de base porque ahora el context hereda de IdentityDbContext
+            base.OnModelCreating(modelBuilder);
+
             modelBuilder.Entity<Obra>()
                 .HasMany(x => x.ExposicionesObras)
                 .WithMany(x => x.ObrasExpuestas)
