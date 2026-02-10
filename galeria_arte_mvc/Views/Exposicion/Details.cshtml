@@ -31,13 +31,11 @@
     </dl>
 </div>
 
-@* ENVIAR PARAMETRO ?admin=1 NO SIRVE COMO SEGURIDAD PERO SI PARA MOSTRAR EL CONCEPTO  *@
-
-@if (@ViewBag.admin == 0)
+@if (User.IsInRole("Admin"))
 {
-    @await Html.PartialAsync("_ObrasExpuestas", Model)
+    @await Html.PartialAsync("_SeccionAdmin", Model)
 }
 else
 {
-    @await Html.PartialAsync("_SeccionAdmin", Model)
+    @await Html.PartialAsync("_ObrasExpuestas", Model)
 }

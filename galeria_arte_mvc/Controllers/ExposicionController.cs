@@ -1,5 +1,6 @@
 ﻿using galeria_arte_mvc.Data;
 using galeria_arte_mvc.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -11,6 +12,8 @@ using System.Threading.Tasks;
 
 namespace galeria_arte_mvc.Controllers
 {
+    [Authorize]
+
     public class ExposicionController : Controller
     {
         private readonly GaleriaDbContext _context;
@@ -19,6 +22,7 @@ namespace galeria_arte_mvc.Controllers
         {
             _context = context;
         }
+        [Authorize(Roles = Roles.Admin)]
 
         // GET: Exposicion
         public async Task<IActionResult> Index()
@@ -26,8 +30,9 @@ namespace galeria_arte_mvc.Controllers
             return View(await _context.Exposiciones.ToListAsync());
         }
 
+        [Authorize]
         // GET: Exposicion/Details/5
-        public async Task<IActionResult> Details(int? id, int admin = 1)
+        public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
             {
@@ -41,15 +46,17 @@ namespace galeria_arte_mvc.Controllers
             {
                 return NotFound();
             }
-            ViewBag.admin = admin;
+
             return View(exposicion);
         }
+        [Authorize(Roles = Roles.Admin)]
 
         // GET: Exposicion/Create
         public IActionResult Create()
         {
             return View();
         }
+        [Authorize(Roles = Roles.Admin)]
 
         // POST: Exposicion/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
@@ -66,6 +73,7 @@ namespace galeria_arte_mvc.Controllers
             }
             return View(exposicion);
         }
+        [Authorize(Roles = Roles.Admin)]
 
         // GET: Exposicion/Edit/5
         public async Task<IActionResult> Edit(int? id)
@@ -82,6 +90,7 @@ namespace galeria_arte_mvc.Controllers
             }
             return View(exposicion);
         }
+        [Authorize(Roles = Roles.Admin)]
 
         // POST: Exposicion/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
@@ -117,6 +126,7 @@ namespace galeria_arte_mvc.Controllers
             }
             return View(exposicion);
         }
+        [Authorize(Roles = Roles.Admin)]
 
         // GET: Exposicion/Delete/5
         public async Task<IActionResult> Delete(int? id)
@@ -135,6 +145,7 @@ namespace galeria_arte_mvc.Controllers
 
             return View(exposicion);
         }
+        [Authorize(Roles = Roles.Admin)]
 
         // POST: Exposicion/Delete/5
         [HttpPost, ActionName("Delete")]
@@ -150,11 +161,14 @@ namespace galeria_arte_mvc.Controllers
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+        [Authorize(Roles = Roles.Admin)]
 
         private bool ExposicionExists(int id)
         {
             return _context.Exposiciones.Any(e => e.Id == id);
         }
+        [Authorize(Roles = Roles.Admin)]
+
         [HttpGet]
         public async Task<IActionResult> SeleccionObras(int id)
         {
@@ -165,6 +179,8 @@ namespace galeria_arte_mvc.Controllers
                 .ToListAsync();
             return View(obras);
         }
+        [Authorize(Roles = Roles.Admin)]
+
         [HttpPost]
         public async Task<IActionResult> SeleccionObras(int expoId, List<Guid> obraIds)
         {
@@ -188,6 +204,8 @@ namespace galeria_arte_mvc.Controllers
 
             return RedirectToAction("Details", new { id = expoId });
         }
+        [Authorize(Roles = Roles.Admin)]
+
         public async Task<IActionResult> DeleteObraExpo(int idExpo, Guid idObra)
         {
             var expo = await _context.Exposiciones
